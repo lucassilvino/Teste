@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gerencie sua coleção de figuras da Copa do Mundo 2026 com controle de faltantes, repetidas e progresso por seleção."
+    />
+    <title>Álbum Copa 2026</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Menu principal">
+        <span class="brand">🏆 Álbum Copa 2026</span>
+        <a href="#colecao">Coleção</a>
+        <a href="#trocas">Trocas</a>
+      </nav>
+      <section class="hero__content">
+        <div>
+          <p class="eyebrow">Gerenciador de figurinhas</p>
+          <h1>Organize faltantes, repetidas e progresso do seu álbum.</h1>
+          <p>
+            Cadastre suas figuras da Copa do Mundo 2026, filtre por seleção ou status e gere uma lista rápida para trocas.
+          </p>
+        </div>
+        <form id="sticker-form" class="card form-card" aria-label="Adicionar figura">
+          <h2>Adicionar figura</h2>
+          <label>
+            Código
+            <input id="code" name="code" type="text" placeholder="Ex.: BRA-01" maxlength="12" required />
+          </label>
+          <label>
+            Seleção / Categoria
+            <input id="team" name="team" type="text" placeholder="Ex.: Brasil" required />
+          </label>
+          <label>
+            Nome da figura
+            <input id="name" name="name" type="text" placeholder="Ex.: Camisa titular" required />
+          </label>
+          <div class="form-grid">
+            <label>
+              Status
+              <select id="status" name="status">
+                <option value="owned">Tenho</option>
+                <option value="missing">Falta</option>
+                <option value="duplicate">Repetida</option>
+              </select>
+            </label>
+            <label>
+              Quantidade
+              <input id="quantity" name="quantity" type="number" min="1" value="1" required />
+            </label>
+          </div>
+          <button type="submit">Salvar figura</button>
+        </form>
+      </section>
+    </header>
+
+    <main>
+      <section class="stats" aria-label="Resumo da coleção">
+        <article class="stat-card">
+          <span id="total-count">0</span>
+          <p>Total cadastradas</p>
+        </article>
+        <article class="stat-card">
+          <span id="owned-count">0</span>
+          <p>Tenho</p>
+        </article>
+        <article class="stat-card">
+          <span id="missing-count">0</span>
+          <p>Faltantes</p>
+        </article>
+        <article class="stat-card">
+          <span id="duplicate-count">0</span>
+          <p>Repetidas</p>
+        </article>
+      </section>
+
+      <section id="colecao" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sua coleção</p>
+            <h2>Figuras cadastradas</h2>
+          </div>
+          <div class="actions">
+            <button id="seed-button" type="button" class="secondary">Carregar exemplos</button>
+            <button id="clear-button" type="button" class="danger">Limpar álbum</button>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="Filtros da coleção">
+          <label>
+            Buscar
+            <input id="search" type="search" placeholder="Código, seleção ou nome" />
+          </label>
+          <label>
+            Status
+            <select id="status-filter">
+              <option value="all">Todos</option>
+              <option value="owned">Tenho</option>
+              <option value="missing">Falta</option>
+              <option value="duplicate">Repetida</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Seleção / Categoria</th>
+                <th>Nome</th>
+                <th>Status</th>
+                <th>Qtd.</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="sticker-list"></tbody>
+          </table>
+          <p id="empty-state" class="empty-state">Nenhuma figura encontrada. Adicione a primeira acima.</p>
+        </div>
+      </section>
+
+      <section id="trocas" class="panel trade-panel">
+        <div>
+          <p class="eyebrow">Lista de trocas</p>
+          <h2>Compartilhe com amigos</h2>
+          <p>
+            A lista abaixo é atualizada automaticamente com suas figuras faltantes e repetidas.
+          </p>
+        </div>
+        <textarea id="trade-list" readonly aria-label="Lista de trocas"></textarea>
+        <button id="copy-button" type="button">Copiar lista</button>
+        <p id="copy-feedback" class="feedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Dados salvos apenas no seu navegador via localStorage.</p>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
