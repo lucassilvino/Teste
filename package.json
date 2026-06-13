@@ -1,0 +1,17 @@
+{
+  "name": "album-copa-2026",
+  "version": "1.0.0",
+  "description": "Aplicativo web para gerenciar figuras do álbum da Copa do Mundo 2026.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "copa-2026",
+    "album",
+    "figurinhas"
+  ],
+  "author": "",
+  "license": "MIT"
+}
